@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>CineBook 3D — Choose your seat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="brand-accent">BOOK</span><small>THE MOVIE EXPERIENCE</small></span></a>
+    <nav><a class="nav-active" href="#booking">Book tickets</a><a href="#how-it-works">How it works</a></nav>
+    <span class="hall-pill"><i></i> AUDITORIUM 01</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span></span> YOUR SEAT. YOUR EXPERIENCE.</div>
+      <h1>Pick your perfect<br><em>point of view.</em></h1>
+      <p>Explore the auditorium in 3D. Find your favourite spot, select your seats and get ready for the big screen.</p>
+    </section>
+
+    <section class="booking-layout" id="booking">
+      <div class="hall-panel panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">THE AUDITORIUM</span><h2>Explore the hall</h2></div>
+          <div class="live-label"><span></span> LIVE SEAT MAP</div>
+        </div>
+        <div class="toolbar">
+          <div class="view-controls"><button id="view3d" class="control-btn active">3D VIEW</button><button id="viewtop" class="control-btn">TOP VIEW</button></div>
+          <div class="zoom-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="resetView" aria-label="Reset view">↺</button></div>
+        </div>
+        <div id="scene-wrap"><div id="scene-loading">Building your auditorium…</div><div id="tooltip"></div></div>
+        <div class="scene-hint"><span>↔ DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span><span>CLICK A SEAT TO SELECT</span></div>
+        <div class="legend">
+          <span><i class="seat-dot available"></i>Available</span>
+          <span><i class="seat-dot selected"></i>Selected</span>
+          <span><i class="seat-dot booked"></i>Booked</span>
+          <span><i class="seat-dot vip"></i>VIP · front rows</span>
+        </div>
+        <div class="row-guide"><span>BACK OF HALL</span><span>FRONT ROW · SCREEN</span></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel show-panel">
+          <span class="section-kicker">YOUR MOVIE SESSION</span>
+          <h2>Choose a showtime</h2>
+          <label class="field-label" for="showtime">SHOWTIME</label>
+          <select id="showtime">
+            <option>10:30 AM</option><option>1:45 PM</option><option selected>5:00 PM</option><option>8:15 PM</option>
+          </select>
+          <div class="movie-mini">
+            <div class="movie-art"><span>NOW<br>SHOWING</span><b>THE<br>LAST<br>GALAXY</b></div>
+            <div><span class="movie-tag">FEATURE PRESENTATION</span><h3>The Last Galaxy</h3><p>Sci-Fi · Adventure · 2h 08m</p><p class="movie-rating">★ 8.7 <span>·</span> English</p></div>
+          </div>
+          <div class="price-line"><span>Standard seat</span><strong>Rs. 350</strong></div>
+          <div class="price-line"><span>VIP seat (A–B)</span><strong>Rs. 500</strong></div>
+        </div>
+
+        <div class="panel summary-panel">
+          <div class="summary-title"><div><span class="section-kicker">YOUR SELECTION</span><h2>Booking summary</h2></div><span class="step-number">01 / 02</span></div>
+          <div id="selected-list" class="selected-list empty">No seats selected yet</div>
+          <div class="summary-divider"></div>
+          <div class="total-line"><span>Total amount</span><strong id="total">Rs. 0</strong></div>
+          <button id="continueBtn" class="primary-btn" disabled>Continue to booking <span>→</span></button>
+          <p class="secure-note">⌑ Secure seat reservation · Demo checkout</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <span class="section-kicker">SIMPLE AS 1, 2, 3</span><h2>Your movie night, sorted.</h2>
+      <div class="steps"><div><b>01</b><h3>Explore</h3><p>Move around the 3D auditorium and find your view.</p></div><div><b>02</b><h3>Select</h3><p>Choose up to eight available seats together.</p></div><div><b>03</b><h3>Book</h3><p>Enter your details and receive your booking reference.</p></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="brand-accent">BOOK</span><small>THE MOVIE EXPERIENCE</small></span></a><span>© 2026 CineBook 3D · A cinema booking experience</span></footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="section-kicker">ALMOST THERE</span><h2>Complete your booking</h2>
+      <p class="modal-subtitle">Your selected seats are waiting. Add your details to confirm.</p>
+      <div class="modal-seat-summary" id="modalSeats"></div>
+      <form id="bookingForm">
+        <label for="customerName">FULL NAME</label><input id="customerName" name="customerName" required minlength="2" placeholder="Your name">
+        <label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" required placeholder="you@example.com">
+        <div class="modal-total"><span>Total to pay</span><strong id="modalTotal">Rs. 0</strong></div>
+        <button class="primary-btn" id="confirmBtn" type="submit">Confirm demo booking <span>→</span></button>
+        <p class="demo-disclaimer">Demo mode: no real payment is collected.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="successModal" aria-hidden="true">
+    <div class="modal success-modal">
+      <div class="success-icon">✓</div><span class="section-kicker">BOOKING CONFIRMED</span><h2>You're going to the movies!</h2>
+      <p class="modal-subtitle">Keep this reference for your demo booking.</p>
+      <div class="ticket">
+        <div class="ticket-brand">CINE<span>BOOK</span></div><div class="ticket-movie">THE LAST GALAXY</div>
+        <div class="ticket-grid"><div><small>BOOKING REF</small><b id="ticketRef"></b></div><div><small>SHOWTIME</small><b id="ticketTime"></b></div><div><small>SEATS</small><b id="ticketSeats"></b></div><div><small>TOTAL</small><b id="ticketTotal"></b></div></div>
+        <div class="ticket-code" id="ticketCode"></div>
+      </div>
+      <button class="primary-btn" id="doneBtn">Done <span>✓</span></button>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
